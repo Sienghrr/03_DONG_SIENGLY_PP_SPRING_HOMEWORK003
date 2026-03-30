@@ -1,0 +1,100 @@
+databaseChangeLog:
+  - changeSet:
+      id: data-001-venues
+      author: sienglydong.official291204@gmail.com
+      dbms: postgresql
+      comment: Seed venues
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO venues (venue_name, location) VALUES
+              ('Tech Convention Center', 'Phnom Penh'),
+              ('Conference Hall A', 'Siem Reap'),
+              ('Innovation Hub', 'Battambang'),
+              ('Grand Ballroom', 'Sihanoukville'),
+              ('City Exhibition Center', 'Kampot'),
+              ('Royal Meeting Room', 'Phnom Penh'),
+              ('Business Center', 'Takeo'),
+              ('Skyline Hall', 'Kandal'),
+              ('Future Space', 'Kep'),
+              ('Diamond Venue', 'Banteay Meanchey'),
+              ('Sunrise Auditorium', 'Kampong Cham'),
+              ('Elite Event Hall', 'Pursat'),
+              ('Riverfront Center', 'Kratie'),
+              ('Golden Palace Hall', 'Prey Veng'),
+              ('Central Seminar Room', 'Svay Rieng');
+
+  - changeSet:
+      id: data-002-events
+      author: sienglydong.official291204@gmail.com
+      dbms: postgresql
+      comment: Seed events
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO events (event_name, event_date, venue_id) VALUES
+              ('Tech Conference 2026', '2026-04-01', 1),
+              ('Startup Meetup', '2026-04-05', 2),
+              ('AI Innovation Summit', '2026-04-10', 3),
+              ('Web Development Workshop', '2026-04-12', 4),
+              ('Cyber Security Forum', '2026-04-15', 5),
+              ('Cloud Computing Expo', '2026-04-18', 6),
+              ('Data Science Bootcamp', '2026-04-20', 7),
+              ('Mobile App Hackathon', '2026-04-22', 8),
+              ('DevOps Seminar', '2026-04-25', 9),
+              ('Digital Marketing Summit', '2026-04-28', 10),
+              ('Blockchain Conference', '2026-05-01', 11),
+              ('E-Commerce Trends Forum', '2026-05-03', 12),
+              ('Game Development Jam', '2026-05-05', 13),
+              ('Software Architecture Meetup', '2026-05-08', 14),
+              ('Networking Essentials Workshop', '2026-05-10', 15);
+
+  - changeSet:
+      id: data-003-attendees
+      author: sienglydong.official291204@gmail.com
+      dbms: postgresql
+      comment: Seed attendees
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO attendees (attendee_name, email) VALUES
+              ('Liam Carter', 'liam.carter@email.com'),
+              ('Noah Walker', 'noah.walker@email.com'),
+              ('Oliver Hall', 'oliver.hall@email.com'),
+              ('Elijah Allen', 'elijah.allen@email.com'),
+              ('Lucas Young', 'lucas.young@email.com'),
+              ('Mason Hernandez', 'mason.hernandez@email.com'),
+              ('Logan King', 'logan.king@email.com'),
+              ('Ethan Wright', 'ethan.wright@email.com'),
+              ('Jacob Lopez', 'jacob.lopez@email.com'),
+              ('Aiden Hill', 'aiden.hill@email.com'),
+              ('Jackson Scott', 'jackson.scott@email.com'),
+              ('Sebastian Green', 'sebastian.green@email.com'),
+              ('Jack Adams', 'jack.adams@email.com'),
+              ('Owen Baker', 'owen.baker@email.com'),
+              ('Samuel Nelson', 'samuel.nelson@email.com');
+
+  - changeSet:
+      id: data-004-events-attendees
+      author: sienglydong.official291204@gmail.com
+      dbms: postgresql
+      comment: Seed events-attendees
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO events_attendees (event_id, attendee_id) VALUES
+              (1,1),(1,2),(1,3),
+              (2,2),(2,4),(2,5),
+              (3,1),(3,6),(3,7),
+              (4,3),(4,8),(4,9),
+              (5,2),(5,10),(5,11),
+              (6,4),(6,5),(6,12),
+              (7,6),(7,7),(7,13),
+              (8,8),(8,9),(8,14),
+              (9,10),(9,11),(9,15),
+              (10,1),(10,12),(10,13),
+              (11,3),(11,4),(11,14),
+              (12,5),(12,6),(12,15),
+              (13,7),(13,8),(13,9),
+              (14,10),(14,11),(14,12),
+              (15,13),(15,14),(15,15);

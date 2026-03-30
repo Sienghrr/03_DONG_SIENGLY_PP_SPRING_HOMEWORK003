@@ -1,0 +1,135 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-venues
+      author: sienglydong.official291204@gmail.com
+      changes:
+        - createTable:
+            tableName: venues
+            columns:
+              - column:
+                  name: venue_id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: venue_name
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: location
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+  - changeSet:
+      id: 002-create-events
+      author: sienglydong.official291204@gmail.com
+      changes:
+        - createTable:
+            tableName: events
+            columns:
+              - column:
+                  name: event_id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: event_name
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: event_date
+                  type: DATE
+                  constraints:
+                    nullable: false
+              - column:
+                  name: venue_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: events
+            baseColumnNames: venue_id
+            referencedTableName: venues
+            referencedColumnNames: venue_id
+            constraintName: fk_events_venue
+  - changeSet:
+      id: 003-create-attendees
+      author: sienglydong.official291204@gmail.com
+      changes:
+        - createTable:
+            tableName: attendees
+            columns:
+              - column:
+                  name: attendee_id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: attendee_name
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: email
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+                    unique: true
+  - changeSet:
+      id: 004-create-events-attendees
+      author: sienglydong.official291204@gmail.com
+      changes:
+        - createTable:
+            tableName: events_attendees
+            columns:
+              - column:
+                  name: event_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: attendee_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+        - addPrimaryKey:
+            tableName: events_attendees
+            columnNames: event_id, attendee_id
+            constraintName: pk_events_attendees
+
+        - addForeignKeyConstraint:
+            baseTableName: events_attendees
+            baseColumnNames: event_id
+            referencedTableName: events
+            referencedColumnNames: event_id
+            constraintName: fk_events_attendees_event
+            onDelete: cascade
+
+        - addForeignKeyConstraint:
+            baseTableName: events_attendees
+            baseColumnNames: attendee_id
+            referencedTableName: attendees
+            referencedColumnNames: attendee_id
+            constraintName: fk_events_attendees_attendee
+            onDelete: cascade
+
+  - changeSet:
+      id: 005-update-fk-events-venue-cascade
+      author: sienglydong.official291204@gmail.com
+      changes:
+        - dropForeignKeyConstraint:
+            baseTableName: events
+            constraintName: fk_events_venue
+
+        - addForeignKeyConstraint:
+            baseTableName: events
+            baseColumnNames: venue_id
+            referencedTableName: venues
+            referencedColumnNames: venue_id
+            constraintName: fk_events_venue
+            onDelete: cascade

@@ -1,0 +1,16 @@
+spring:
+  application:
+      name: event-ticket-system
+  datasource:
+    url: jdbc:postgresql://localhost:5432/event_ticket_db
+    username: dongsiengly
+    password: hrd123
+    hikari:
+      # Fail at startup if DB is unreachable or credentials are wrong (1 = fail after 1 ms)
+      initialization-fail-timeout: 1
+  liquibase:
+    change-log: classpath:db/changelog/db.changeLog-master.yaml
+    enabled: true
+app:
+  pagination:
+    max-page-size : 50
